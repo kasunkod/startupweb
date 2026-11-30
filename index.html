@@ -1,0 +1,412 @@
+<!doctype html>
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+<html lang="en">
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0C0F}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.8}
+button{font-family:inherit;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.card{transition:border-color .2s}
+.card:hover{border-color:#3A3F4B !important}
+@keyframes pulse{0%{opacity:.35}50%{opacity:1}100%{opacity:.35}}
+.dot{animation:pulse 1.8s infinite}
+#top{position:relative}
+#top > div{position:relative;z-index:1}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+</style>
+</head>
+
+<script>
+(() => {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  const ACCENT = '200,242,90';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, nodes = [], mouse = { x: -999, y: -999 };
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.max(24, Math.min(70, Math.floor(w * h / 14000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w, y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.6 + 0.8
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const n of nodes) {
+      if (!reduce) {
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+      }
+      const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120 && !reduce) { n.x += dx / d * 0.8; n.y += dy / d * 0.8; }
+    }
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 130) {
+          ctx.strokeStyle = `rgba(${ACCENT},${(1 - d / 130) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    for (const n of nodes) {
+      ctx.fillStyle = `rgba(${ACCENT},0.7)`;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  window.addEventListener('resize', resize);
+  resize(); draw();
+})();
+</script>
+
+<body>
+<div style="background:#0B0C0F;color:#F2F3F5;font-family:'Inter',system-ui,sans-serif;width:100%;overflow:hidden">
+
+<!-- NAV -->
+<div style="max-width:1200px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em;display:flex;align-items:center;gap:10px"><span style="width:14px;height:14px;border-radius:4px;background:#C8F25A;display:inline-block"></span>Your Agency</a>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;font-size:15px;color:#A8AEB9">
+<a href="#services">Services</a>
+<a href="#how">How it works</a>
+<a href="#demos">Demos</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="#contact" class="btn" style="background:#C8F25A;color:#0B0C0F;font-weight:600;padding:12px 20px;border-radius:999px;min-height:20px">Book a free call</a>
+</div>
+</div>
+
+<!-- HERO -->
+<div id="top" style="max-width:1200px;margin:0 auto;padding:72px 32px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+<div style="flex:1 1 480px;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;border:1px solid #2A2E38;border-radius:999px;padding:8px 16px;font-size:14px;color:#A8AEB9">
+<span class="dot" style="width:8px;height:8px;border-radius:50%;background:#C8F25A;display:inline-block"></span>AI automation for UK businesses
+</div>
+<h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-0.035em;margin:28px 0 24px">Never miss a customer again.</h1>
+<p style="font-size:20px;line-height:1.55;color:#A8AEB9;margin:0 0 36px;max-width:560px">We build your website, answer every call and message, chase every invoice and collect every review, automatically, so you can get on with the work.</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px">
+<a href="#contact" class="btn" style="background:#C8F25A;color:#0B0C0F;font-weight:600;font-size:17px;padding:16px 28px;border-radius:999px">Book a free 15-minute call</a>
+<a href="#demos" class="btn" style="border:1px solid #3A3F4B;font-weight:500;font-size:17px;padding:16px 28px;border-radius:999px">See live demos</a>
+</div>
+</div>
+
+<!-- hero product mock -->
+<div style="flex:1 1 400px;min-width:0">
+<div style="background:#14161C;border:1px solid #262A34;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8A909C">
+<span style="font-weight:500;color:#F2F3F5">Example workflow</span><span>Concept demo</span>
+</div>
+<div style="background:#1B1E26;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;color:#8A909C">Missed call · 18:42</span>
+<span style="font-size:15px">Plumber is on a job. Caller hung up.</span>
+</div>
+<div style="align-self:flex-end;background:#C8F25A;color:#0B0C0F;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;max-width:86%">Hi, sorry we missed you! What do you need help with? I can book you in now.</div>
+<div style="background:#1B1E26;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;max-width:86%">Boiler not heating. Tomorrow morning?</div>
+<div style="align-self:flex-end;background:#C8F25A;color:#0B0C0F;border-radius:16px 16px 4px 16px;padding:14px 16px;font-size:15px;max-width:86%">Booked for 9:30 tomorrow. Confirmation sent.</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding-top:4px">
+<span style="border:1px solid #2A2E38;border-radius:999px;padding:6px 12px;font-size:12px;color:#A8AEB9">Calendar updated</span>
+<span style="border:1px solid #2A2E38;border-radius:999px;padding:6px 12px;font-size:12px;color:#A8AEB9">Owner notified</span>
+<span style="border:1px solid #2A2E38;border-radius:999px;padding:6px 12px;font-size:12px;color:#A8AEB9">Review request queued</span>
+</div>
+</div>
+</div>
+</div>
+
+<!-- TOOLS -->
+<div style="border-top:1px solid #1D2028;border-bottom:1px solid #1D2028">
+<div style="max-width:1200px;margin:0 auto;padding:32px;display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center;justify-content:center;color:#8A909C;font-size:15px">
+<span style="color:#A8AEB9">Built with tools you already use</span>
+<span>WhatsApp</span><span>Google Business</span><span>Xero</span><span>Gmail</span><span>n8n</span><span>Make</span><span>Calendly</span>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div id="services" style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+<div style="font-size:14px;color:#C8F25A;font-weight:600;letter-spacing:.08em;text-transform:uppercase">What we do</div>
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:16px 0 48px;max-width:760px">Four ways we put AI to work in your business.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="card" style="flex:1 1 calc(50% - 20px);min-width:280px;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Space Grotesk',sans-serif;color:#C8F25A;font-size:15px;font-weight:600">01</span>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0;letter-spacing:-0.02em">AI-powered websites</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:16px">A fast, modern site with a chatbot that answers questions and books appointments, plus your Google Business Profile set up properly.</p>
+</div>
+<div class="card" style="flex:1 1 calc(50% - 20px);min-width:280px;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Space Grotesk',sans-serif;color:#C8F25A;font-size:15px;font-weight:600">02</span>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0;letter-spacing:-0.02em">Business automation</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:16px">Missed-call text-back, lead capture, quotes, invoices and payment chasing, all connected so nothing is typed in twice.</p>
+</div>
+<div class="card" style="flex:1 1 calc(50% - 20px);min-width:280px;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Space Grotesk',sans-serif;color:#C8F25A;font-size:15px;font-weight:600">03</span>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0;letter-spacing:-0.02em">HR &amp; admin automation</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:16px">Onboarding forms, contracts, holiday requests and an HR FAQ bot that works alongside your existing payroll software.</p>
+</div>
+<div class="card" style="flex:1 1 calc(50% - 20px);min-width:280px;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<span style="font-family:'Space Grotesk',sans-serif;color:#C8F25A;font-size:15px;font-weight:600">04</span>
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0;letter-spacing:-0.02em">Analytics &amp; research</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:16px">Weekly reports pulled from your tools into one place, plus AI-assisted market and competitor research and staff training.</p>
+</div>
+</div>
+</div>
+
+
+<!-- AGENTIC FLOW -->
+<style>
+#flow2 .ln{fill:none;stroke:#3A3F4B;stroke-width:1.5}
+#flow2 .retry{fill:none;stroke:#4A505C;stroke-width:1.5;stroke-dasharray:4 6}
+#flow2 .nd{fill:#0B0C0F;stroke:#4A505C;stroke-width:2;transition:stroke .4s,filter .4s}
+#flow2 .dt{fill:#4A505C;transition:fill .4s}
+#flow2 .ic{fill:none;stroke:#4A505C;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+#flow2 .on .nd{stroke:#C8F25A;filter:drop-shadow(0 0 10px rgba(200,242,90,.45))}
+#flow2 .on .dt{fill:#C8F25A}
+#flow2 .on .ic{stroke:#C8F25A}
+#flow2 .ring{fill:none;stroke:#C8F25A;stroke-width:1.5;stroke-dasharray:6 8;transform-origin:330px 150px;animation:f2spin 14s linear infinite}
+#flow2 .pulse{fill:#C8F25A;opacity:0;filter:drop-shadow(0 0 6px #C8F25A)}
+@keyframes f2spin{to{transform:rotate(360deg)}}
+#flow2 .lab{opacity:.4;transition:opacity .4s}
+#flow2 .lab.on{opacity:1}
+#flow2 .lab .k{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:#C8F25A}
+#flow2 .lab h3{font-family:'Space Grotesk',sans-serif;font-size:20px;line-height:1.25;margin:8px 0;letter-spacing:-0.02em}
+#flow2 .lab p{margin:0;color:#A8AEB9;font-size:14px;line-height:1.55}
+@media (max-width:760px){#flow2 .labs{grid-template-columns:1fr !important;text-align:left !important}}
+@media (prefers-reduced-motion:reduce){#flow2 .ring{animation:none}}
+</style>
+
+<div id="flow2" style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+  <div style="font-size:14px;color:#C8F25A;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Under the hood</div>
+  <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:16px 0 48px;max-width:760px">How an agentic workflow runs.</h2>
+
+  <svg viewBox="0 -40 1100 360" width="100%" role="img" aria-label="Animated diagram: a task enters, an agent decides, three actions run, guardrails check the work, and it is either completed or handed to a person.">
+    <!-- connecting lines -->
+    <path id="p1"  class="ln" d="M138,150 L278,150"/>
+    <path id="p2a" class="ln" d="M382,150 C450,150 470,50 524,50"/>
+    <path id="p2b" class="ln" d="M382,150 L524,150"/>
+    <path id="p2c" class="ln" d="M382,150 C450,150 470,250 524,250"/>
+    <path id="p3a" class="ln" d="M576,50 C650,50 690,150 724,150"/>
+    <path id="p3b" class="ln" d="M576,150 L724,150"/>
+    <path id="p3c" class="ln" d="M576,250 C650,250 690,150 724,150"/>
+    <path id="p4a" class="ln" d="M816,150 C890,150 910,80 960,80"/>
+    <path id="p4b" class="ln" d="M816,150 C890,150 910,230 960,230"/>
+    <path id="pr"  class="retry" d="M330,98 C380,-30 720,-30 770,104"/>
+
+    <!-- nodes -->
+    <g id="n1"><circle class="nd" cx="110" cy="150" r="28"/><circle class="dt" cx="110" cy="150" r="5"/></g>
+    <g id="n2"><circle class="nd" cx="330" cy="150" r="52"/><circle class="ring" cx="330" cy="150" r="40"/><circle class="dt" cx="330" cy="150" r="8"/></g>
+    <g id="n3a"><circle class="nd" cx="550" cy="50" r="26"/><circle class="dt" cx="550" cy="50" r="5"/></g>
+    <g id="n3b"><circle class="nd" cx="550" cy="150" r="26"/><circle class="dt" cx="550" cy="150" r="5"/></g>
+    <g id="n3c"><circle class="nd" cx="550" cy="250" r="26"/><circle class="dt" cx="550" cy="250" r="5"/></g>
+    <g id="n4"><circle class="nd" cx="770" cy="150" r="46"/><circle class="nd" cx="770" cy="150" r="34"/><circle class="dt" cx="770" cy="150" r="6"/></g>
+    <g id="n5a"><circle class="nd" cx="990" cy="80" r="30"/><path class="ic" d="M979,81 L987,89 L1002,71"/></g>
+    <g id="n5b"><circle class="nd" cx="990" cy="230" r="30"/><circle class="ic" cx="990" cy="224" r="6"/><path class="ic" d="M978,244 a12,10 0 0 1 24,0"/></g>
+
+    <!-- travelling pulses -->
+    <circle id="d0" class="pulse" r="5"/><circle id="d1" class="pulse" r="5"/><circle id="d2" class="pulse" r="5"/>
+  </svg>
+
+  <div class="labs" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;text-align:center;margin-top:24px">
+    <div class="lab"><span class="k">01</span><h3>A task comes in</h3><p>An email, a form, a missed call or a new record starts the workflow.</p></div>
+    <div class="lab"><span class="k">02</span><h3>An agent decides what to do</h3><p>It reads the context and chooses the next step, rather than following a fixed script.</p></div>
+    <div class="lab"><span class="k">03</span><h3>It acts across your systems</h3><p>Updating records, preparing documents and pulling data from the tools you already use.</p></div>
+    <div class="lab"><span class="k">04</span><h3>Guardrails check the work</h3><p>Every output is checked against your rules. Anything that fails goes back for another attempt.</p></div>
+    <div class="lab"><span class="k">05</span><h3>Done, or handed to a person</h3><p>Routine work completes on its own. Anything the agent is unsure about goes to your team.</p></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('flow2');
+  const $ = id => root.querySelector('#' + id);
+  const labs = root.querySelectorAll('.lab');
+  const dots = [$('d0'), $('d1'), $('d2')];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const all = ['n1','n2','n3a','n3b','n3c','n4','n5a','n5b'];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const light = (ids, on = true) => ids.forEach(id => $(id).classList.toggle('on', on));
+  const label = (i, on = true) => labs[i].classList.toggle('on', on);
+
+  function travel(pathId, dot, ms, reverse) {
+    const path = $(pathId), len = path.getTotalLength();
+    return new Promise(done => {
+      const t0 = performance.now();
+      dot.style.opacity = 1;
+      (function step(t) {
+        const p = Math.min((t - t0) / ms, 1);
+        const pt = path.getPointAtLength(len * (reverse ? 1 - p : p));
+        dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y);
+        if (p < 1) requestAnimationFrame(step);
+        else { dot.style.opacity = 0; done(); }
+      })(t0);
+    });
+  }
+  const many = (ids, ms) => Promise.all(ids.map((id, i) => travel(id, dots[i], ms)));
+
+  if (reduce) { light(all); labs.forEach((_, i) => label(i)); return; }
+
+  async function actions() {
+    light(['n2']); label(1);
+    await sleep(500);
+    await many(['p2a', 'p2b', 'p2c'], 900);
+    light(['n3a', 'n3b', 'n3c']); label(2);
+    await sleep(500);
+    await many(['p3a', 'p3b', 'p3c'], 900);
+    light(['n4']); label(3);
+    await sleep(700);
+  }
+
+  async function run() {
+    let n = 0;
+    while (true) {
+      light(all, false); labs.forEach((_, i) => label(i, false));
+      await sleep(700);
+      light(['n1']); label(0);
+      await sleep(500);
+      await travel('p1', dots[0], 800);
+      await actions();
+
+      if (n % 2 === 1) {
+        // guardrail fails: send it back for another attempt
+        await travel('pr', dots[0], 1100, true);
+        light(['n3a', 'n3b', 'n3c', 'n4'], false); label(2, false); label(3, false);
+        await actions();
+      }
+      const done = n % 2 === 0;
+      await travel(done ? 'p4a' : 'p4b', dots[0], 900);
+      light([done ? 'n5a' : 'n5b']); label(4);
+      await sleep(2600);
+      n++;
+    }
+  }
+  run();
+})();
+</script>
+
+
+<!-- HOW -->
+<div id="how" style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+<div style="font-size:14px;color:#C8F25A;font-weight:600;letter-spacing:.08em;text-transform:uppercase">How it works</div>
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:16px 0 48px;max-width:760px">From first call to running in weeks, not months.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div style="flex:1 1 280px;min-width:0;border-top:2px solid #C8F25A;padding-top:24px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0 0 12px;letter-spacing:-0.02em">1. Listen</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6">A free 15-minute call to find where you lose time and customers.</p>
+</div>
+<div style="flex:1 1 280px;min-width:0;border-top:2px solid #2A2E38;padding-top:24px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0 0 12px;letter-spacing:-0.02em">2. Build</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6">We set up one clear automation or site first, connected to the tools you already use.</p>
+</div>
+<div style="flex:1 1 280px;min-width:0;border-top:2px solid #2A2E38;padding-top:24px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0 0 12px;letter-spacing:-0.02em">3. Improve</h3>
+<p style="margin:0;color:#A8AEB9;line-height:1.6">We monitor, fix and extend it each month, so it keeps paying for itself.</p>
+</div>
+</div>
+</div>
+
+<!-- DEMOS -->
+<div id="demos" style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+<div style="font-size:14px;color:#C8F25A;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Demos</div>
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:16px 0 16px;max-width:760px">See it working before you spend a penny.</h2>
+<p style="color:#A8AEB9;font-size:17px;margin:0 0 48px">Concept projects we built for fictional businesses. Real client case studies will appear here.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<div class="card" style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;overflow:hidden">
+<div style="height:180px;background:#1B1E26;display:flex;align-items:center;justify-content:center;color:#8A909C;font-size:14px">[Screenshot: salon website demo]</div>
+<div style="padding:24px"><div style="font-size:12px;color:#8A909C;margin-bottom:8px">CONCEPT PROJECT</div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 8px">Salon website + booking</h3><p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:15px">Site generated with AI, with enquiry chatbot and online booking.</p></div>
+</div>
+<div class="card" style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;overflow:hidden">
+<div style="height:180px;background:#1B1E26;display:flex;align-items:center;justify-content:center;color:#8A909C;font-size:14px">[Screenshot: WhatsApp bot demo]</div>
+<div style="padding:24px"><div style="font-size:12px;color:#8A909C;margin-bottom:8px">CONCEPT PROJECT</div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 8px">Missed-call text-back</h3><p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:15px">Answers a missed call by text and books the job for a trades business.</p></div>
+</div>
+<div class="card" style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;overflow:hidden">
+<div style="height:180px;background:#1B1E26;display:flex;align-items:center;justify-content:center;color:#8A909C;font-size:14px">[Screenshot: invoice automation]</div>
+<div style="padding:24px"><div style="font-size:12px;color:#8A909C;margin-bottom:8px">CONCEPT PROJECT</div><h3 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 8px">Lead-to-invoice flow</h3><p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:15px">Enquiry to quote to invoice to payment reminder, with no manual copying.</p></div>
+</div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing" style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+<div style="font-size:14px;color:#C8F25A;font-weight:600;letter-spacing:.08em;text-transform:uppercase">Pricing</div>
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:16px 0 48px;max-width:760px">Simple packages. No surprises.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:20px;align-items:stretch">
+<div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0">Starter</h3>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.03em">From £300</div>
+<p style="margin:0;color:#8A909C;font-size:14px">setup, then from £30/month</p>
+<p style="margin:0;color:#A8AEB9;line-height:1.7;font-size:15px">Website, Google Business Profile, enquiry chatbot and WhatsApp auto-replies.</p>
+<a href="#contact" class="btn" style="margin-top:auto;border:1px solid #3A3F4B;text-align:center;padding:14px;border-radius:999px;font-weight:500">Get started</a>
+</div>
+<div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:2px solid #C8F25A;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0">Growth</h3><span style="background:#C8F25A;color:#0B0C0F;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px">Most popular</span></div>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.03em">From £1,000</div>
+<p style="margin:0;color:#8A909C;font-size:14px">setup, then from £200/month</p>
+<p style="margin:0;color:#A8AEB9;line-height:1.7;font-size:15px">Missed-call text-back, lead capture to CRM, quotes, invoices, payment chasing and review automation.</p>
+<a href="#contact" class="btn" style="margin-top:auto;background:#C8F25A;color:#0B0C0F;text-align:center;padding:14px;border-radius:999px;font-weight:600">Book a call</a>
+</div>
+<div style="flex:1 1 300px;min-width:0;box-sizing:border-box;background:#14161C;border:1px solid #262A34;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-family:'Space Grotesk',sans-serif;font-size:24px;margin:0">Custom</h3>
+<div style="font-family:'Space Grotesk',sans-serif;font-size:40px;font-weight:700;letter-spacing:-0.03em">From £5,000</div>
+<p style="margin:0;color:#8A909C;font-size:14px">fixed-price pilot</p>
+<p style="margin:0;color:#A8AEB9;line-height:1.7;font-size:15px">One focused pilot for larger teams: document processing, internal helpdesk or reporting.</p>
+<a href="#contact" class="btn" style="margin-top:auto;border:1px solid #3A3F4B;text-align:center;padding:14px;border-radius:999px;font-weight:500">Talk to us</a>
+</div>
+</div>
+</div>
+
+<!-- UK -->
+<div style="max-width:1200px;margin:0 auto;padding:112px 32px 40px">
+<div style="background:#14161C;border:1px solid #262A34;border-radius:28px;padding:56px 40px;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+<div style="flex:1 1 380px;min-width:0">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,42px);letter-spacing:-0.03em;line-height:1.1;margin:0 0 16px">Built for the UK, with people in the loop.</h2>
+<p style="margin:0;color:#A8AEB9;line-height:1.6;font-size:17px">We design around UK GDPR and HMRC rules, keep a human in charge of important decisions, and never replace your payroll or accounting software.</p>
+</div>
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;font-size:16px">
+<div style="display:flex;gap:12px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#C8F25A;flex:none"></span>Your data stays yours</div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#C8F25A;flex:none"></span>Clear contracts and privacy terms</div>
+<div style="display:flex;gap:12px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:#C8F25A;flex:none"></span>Plain-English reports every month</div>
+</div>
+</div>
+</div>
+
+<!-- FAQ -->
+<div id="faq" style="max-width:860px;margin:0 auto;padding:112px 32px 40px">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,52px);letter-spacing:-0.03em;line-height:1.08;margin:0 0 40px;text-align:center">Questions, answered.</h2>
+<details style="border-top:1px solid #262A34;padding:24px 0"><summary style="cursor:pointer;font-size:19px;font-weight:500;font-family:'Space Grotesk',sans-serif;list-style:none">Do I need to be technical?</summary><p style="margin:16px 0 0;color:#A8AEB9;line-height:1.65;font-size:16px;max-width:720px">No. We set everything up and explain it in plain English. You only need to tell us how your business works today.</p></details><details style="border-top:1px solid #262A34;padding:24px 0"><summary style="cursor:pointer;font-size:19px;font-weight:500;font-family:'Space Grotesk',sans-serif;list-style:none">What does it cost to start?</summary><p style="margin:16px 0 0;color:#A8AEB9;line-height:1.65;font-size:16px;max-width:720px">Starter packages begin at £300 setup. After a free call we give you a fixed quote before any work begins.</p></details><details style="border-top:1px solid #262A34;padding:24px 0"><summary style="cursor:pointer;font-size:19px;font-weight:500;font-family:'Space Grotesk',sans-serif;list-style:none">Is my customers’ data safe?</summary><p style="margin:16px 0 0;color:#A8AEB9;line-height:1.65;font-size:16px;max-width:720px">We follow UK GDPR principles, only use tools with proper security, and agree clear data terms with you in writing.</p></details><details style="border-top:1px solid #262A34;padding:24px 0"><summary style="cursor:pointer;font-size:19px;font-weight:500;font-family:'Space Grotesk',sans-serif;list-style:none">Can you handle payroll?</summary><p style="margin:16px 0 0;color:#A8AEB9;line-height:1.65;font-size:16px;max-width:720px">We do not replace payroll software. We automate the admin around it, such as onboarding forms, holiday requests and reminders.</p></details>
+<div style="border-top:1px solid #262A34"></div>
+</div>
+
+<!-- CTA -->
+<div id="contact" style="max-width:1200px;margin:0 auto;padding:112px 32px 96px">
+<div style="background:#C8F25A;color:#0B0C0F;border-radius:32px;padding:72px 40px;text-align:center">
+<h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(34px,5vw,64px);letter-spacing:-0.035em;line-height:1.04;margin:0 0 20px">Let us find your first automation.</h2>
+<p style="margin:0 auto 32px;font-size:19px;line-height:1.5;max-width:560px">Book a free 15-minute call. We will tell you honestly what is worth automating, and what is not.</p>
+<a href="#contact" class="btn" style="display:inline-block;background:#0B0C0F;color:#F2F3F5;font-weight:600;font-size:17px;padding:16px 32px;border-radius:999px">Book a free call</a>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="border-top:1px solid #1D2028">
+<div style="max-width:1200px;margin:0 auto;padding:40px 32px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;color:#8A909C;font-size:14px">
+<span>© 2027 Your Agency · [Company number] · Registered in England and Wales</span>
+<div style="display:flex;flex-wrap:wrap;gap:24px"><a href="#top">Privacy policy</a><a href="#top">Cookies</a><a href="#top">LinkedIn</a><a href="#top">Instagram</a></div>
+</div>
+</div>
+
+</div>
+</body></html>
